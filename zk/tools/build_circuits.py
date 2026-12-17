@@ -820,7 +820,7 @@ def _generate_silent_witness(
             "silent_witness_helper execution failed",
             runner=runner,
         )
-        raw_fields = re.findall(r"Field\\((-?\\d+)\\)", proc_helper.stdout + proc_helper.stderr)
+        raw_fields = re.findall(r"Field\((-?\d+)\)", proc_helper.stdout + proc_helper.stderr)
         values = [int(value) % BN254_MODULUS for value in raw_fields]
         if len(values) != 2:
             raise BuildError(f"Expected 2 Field values from helper, got {len(values)}")
@@ -956,7 +956,7 @@ def _generate_aggregator(
                 "silent_witness_aggregator_helper execution failed",
                 runner=runner,
             )
-            raw_fields = re.findall(r"Field\\((-?\\d+)\\)", proc_helper.stdout + proc_helper.stderr)
+            raw_fields = re.findall(r"Field\((-?\d+)\)", proc_helper.stdout + proc_helper.stderr)
             values = [int(value) % BN254_MODULUS for value in raw_fields]
             if len(values) != 16:
                 print(json.dumps({
